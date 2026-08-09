@@ -1,0 +1,23 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'mysql-cluster'
+    static_configs:
+      - targets: ['mysql-exporter-master:9104']
+        labels:
+          instance: 'mysql-master'
+          role: 'master'
+      - targets: ['mysql-exporter-slave1:9104']
+        labels:
+          instance: 'mysql-slave1'
+          role: 'slave'
+      - targets: ['mysql-exporter-slave2:9104']
+        labels:
+          instance: 'mysql-slave2'
+          role: 'slave'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
